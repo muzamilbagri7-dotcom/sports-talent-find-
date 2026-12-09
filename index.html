@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Find – Be seen by clubs in every country</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pitch:#0E3B2A;--pitch2:#17553D;--chalk:#E3F1D3;--bib:#E4472B;--paper:#F3F6F2;--ink:#12231B;--mute:#587064;--line:#D2DDD4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bib);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:var(--pitch);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 20px 'Bricolage Grotesque',sans-serif}
+nav{display:flex;align-items:center;gap:6px}
+nav a,nav button{color:#fff;background:none;border:0;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px}
+nav a:hover,nav button:hover{background:var(--pitch2)}
+nav b{background:var(--bib);border-radius:99px;padding:1px 7px;font-size:12px;margin-left:4px}
+.hero{background:var(--pitch);color:#fff;padding:48px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:#C9DCCB;max-width:46ch;font-size:18px;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--bib);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;border:2px solid var(--chalk);color:var(--chalk)}
+.btn.dark{background:var(--pitch)}
+.stats{display:flex;gap:28px;margin-top:30px;color:var(--chalk)}
+.stats b{display:block;font:800 28px 'Bricolage Grotesque',sans-serif;color:#fff}
+.pitchbox{text-align:center}
+.pitchbox small{display:block;color:#C9DCCB;margin-top:8px}
+.pitch{width:100%;max-width:330px;height:auto}
+.dot{cursor:pointer;fill:var(--chalk);stroke:var(--pitch);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pop .5s both;animation-delay:calc(var(--i)*70ms)}
+.dot:hover,.dot.on{fill:var(--bib)}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+section{padding:56px 0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:60ch}
+.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.filters .row2{grid-column:1/-1;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input[type=checkbox]{width:auto}
+input[type=range]{padding:0;accent-color:var(--bib)}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.row2 label{display:flex;align-items:center;gap:8px;margin:0}
+.row2 .age{display:flex;align-items:center;gap:10px}
+.row2 .age input{width:150px}
+.count{margin:14px 0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{position:relative;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--pitch2)}
+.av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 22px 'Bricolage Grotesque',sans-serif}
+.cb{min-width:0;flex:1}
+.cb h3{font-size:19px}
+.m{margin:2px 0;color:var(--mute);font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.t{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--mute)}
+.t.v{background:var(--chalk);border-color:var(--chalk);color:var(--pitch)}
+.t.o{border-color:var(--bib);color:var(--bib)}
+.rt{flex:none;width:44px;height:44px;border-radius:10px;background:var(--pitch);color:#fff;display:grid;place-items:center;font:800 20px 'Bricolage Grotesque',sans-serif}
+.hb{position:absolute;top:6px;right:6px;background:none;border:0;font-size:20px;color:var(--mute);padding:4px 8px}
+.hb.on{color:var(--bib)}
+.empty{padding:40px;text-align:center;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:14px}
+#join{background:#fff;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fgrid .full{grid-column:1/-1}
+.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sl span{float:right;color:var(--ink);font-weight:700}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+dialog{border:0;border-radius:16px;padding:0;width:min(94vw,760px);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,30,22,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.x{background:none;border:0;font-size:26px;line-height:1;padding:0 6px}
+.db{padding:20px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.radar{width:100%;max-width:260px;margin:0 auto;display:block}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:var(--pitch);display:grid;place-items:center;color:var(--chalk);text-align:center;padding:12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px}
+.tabs button.on{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.li{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px}
+.li p{margin:2px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:800px){.hero .wrap,.pgrid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>div:first-child{grid-column:1/-1}.fgrid,.sl{grid-template-columns:1fr 1fr}nav a{display:none}}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#E3F1D3" stroke-width="2"/><path d="M2 15h26" stroke="#E3F1D3" stroke-width="2"/><circle cx="15" cy="15" r="4" fill="#E4472B"/></svg>Talent Find</a>
+  <nav><a href="#browse">Browse</a><a href="#join">Join as a player</a><button id="oS">Shortlist<b id="cS">0</b></button><button id="oM">Messages<b id="cM">0</b></button></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Be seen by clubs in every country.</h1>
+    <p>Players share their profile and match video. Coaches and scouts search by sport, position and country, then message the player directly.</p>
+    <div class="cta"><a class="btn" href="#join">Create a player profile</a><a class="btn ghost" href="#browse">Find talent</a></div>
+    <div class="stats"><div><b id="nP">0</b>players</div><div><b id="nC">0</b>countries</div><div><b id="nV">0</b>with video</div></div>
+  </div>
+  <div class="pitchbox">
+    <svg class="pitch" viewBox="0 0 220 300" role="group" aria-label="Pick a football position">
+      <rect x="8" y="8" width="204" height="284" rx="6" fill="#17553D" stroke="#E3F1D3" stroke-width="2"/>
+      <path d="M8 150h204" stroke="#E3F1D3" stroke-width="2"/><circle cx="110" cy="150" r="28" fill="none" stroke="#E3F1D3" stroke-width="2"/>
+      <rect x="55" y="8" width="110" height="46" fill="none" stroke="#E3F1D3" stroke-width="2"/><rect x="55" y="246" width="110" height="46" fill="none" stroke="#E3F1D3" stroke-width="2"/>
+      <g id="dots"></g>
+    </svg>
+    <small>Tap a spot on the pitch to filter by position</small>
+  </div>
+</div></div>
+
+<section id="browse"><div class="wrap">
+  <h2>Find talent</h2>
+  <p class="sub">Every profile shows skills, details and match video. Contact details stay private; messages go through Talent Find.</p>
+  <div class="filters">
+    <div><label for="q">Search</label><input id="q" type="search" placeholder="Name, country, sport…"></div>
+    <div><label for="fs">Sport</label><select id="fs"></select></div>
+    <div><label for="fp">Position</label><select id="fp"></select></div>
+    <div><label for="fc">Country</label><select id="fc"></select></div>
+    <div class="row2">
+      <div class="age"><label for="fa">Age up to <b id="av">40</b></label><input id="fa" type="range" min="13" max="40" value="40"></div>
+      <label><input id="fv" type="checkbox"> Has match video</label>
+      <label>Sort by <select id="so" style="width:auto"><option value="new">Newest</option><option value="rating">Top rated</option><option value="young">Youngest</option></select></label>
+      <button class="btn dark" id="rs" style="padding:8px 14px">Clear filters</button>
+    </div>
+  </div>
+  <p class="count" id="ct"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="join"><div class="wrap">
+  <h2>Create your player profile</h2>
+  <p class="sub">Add your details and a match video. Scouts see your profile; your email stays hidden.</p>
+  <form id="jf">
+    <div class="fgrid">
+      <div><label for="jn">Full name</label><input id="jn" required maxlength="60"></div>
+      <div><label for="ja">Age</label><input id="ja" type="number" min="10" max="45" required></div>
+      <div><label for="jc">Country</label><select id="jc" required></select></div>
+      <div><label for="js">Sport</label><select id="js"></select></div>
+      <div><label for="jp">Position</label><select id="jp"></select></div>
+      <div><label for="jh">Height (cm)</label><input id="jh" type="number" min="100" max="240" required></div>
+      <div><label for="je">Email (kept private)</label><input id="je" type="email" required></div>
+      <div><label for="jl">Video link (YouTube)</label><input id="jl" placeholder="https://youtu.be/…"></div>
+      <div><label for="jf2">Or upload a video file</label><input id="jf2" type="file" accept="video/*"></div>
+      <div class="full"><label for="jb">About you</label><textarea id="jb" rows="3" maxlength="400" placeholder="Strong side, achievements, current team, what you are looking for…"></textarea></div>
+      <div class="full sl" id="sl"></div>
+    </div>
+    <div class="acts"><button class="btn" type="submit">Publish my profile</button></div>
+    <p class="note">Demo mode: profiles are saved in this browser only. An uploaded video file lasts until you close the tab; a YouTube link is kept.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">Talent Find – sports talent discovery. Sample profiles are fictional.</div></footer>
+
+<dialog id="dp"><div class="dh"><h3 id="dt">Player</h3><button class="x" data-close aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="dq"><div class="dh"><h3>Your lists</h3><button class="x" data-close aria-label="Close">×</button></div><div class="db"><div class="tabs"><button id="tS">Shortlist</button><button id="tM">Messages sent</button></div><div id="pl"></div></div></dialog>
+<div class="toast" id="to" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const POS=['Goalkeeper','Defender','Midfielder','Forward','Other'];
+const SPORTS=['Football','Basketball','Cricket','Athletics','Volleyball','Hockey','Tennis','Other'];
+const STATS=['Speed','Skill','Stamina','Strength','Vision','Teamwork'];
+const C=[['Argentina','🇦🇷'],['Bangladesh','🇧🇩'],['Brazil','🇧🇷'],['Cameroon','🇨🇲'],['Colombia','🇨🇴'],['Egypt','🇪🇬'],['France','🇫🇷'],['Germany','🇩🇪'],['Ghana','🇬🇭'],['India','🇮🇳'],['Indonesia','🇮🇩'],['Japan','🇯🇵'],['Kenya','🇰🇪'],['Mexico','🇲🇽'],['Morocco','🇲🇦'],['Nigeria','🇳🇬'],['Pakistan','🇵🇰'],['Senegal','🇸🇳'],['South Africa','🇿🇦'],['Spain','🇪🇸'],['Turkey','🇹🇷'],['United Arab Emirates','🇦🇪'],['United Kingdom','🇬🇧'],['United States','🇺🇸'],['Other','🌍']];
+const flag=c=>(C.find(x=>x[0]==c)||[0,'🌍'])[1];
+const now=Date.now();
+const SEED=[
+ ['Kofi Mensah',17,'Ghana','Football','Forward',178,'Left foot, direct runner. Scored 21 goals in the regional under-18 league and wants a move to a European academy.',[92,78,74,70,66,72],1],
+ ['Lucía Fernández',16,'Argentina','Football','Midfielder',165,'Playmaker who sets the tempo. Captain of her academy side and strong with both feet.',[70,90,80,62,93,88],1],
+ ['Sana Malik',17,'Pakistan','Football','Midfielder',162,'Box-to-box midfielder from Sialkot. Plays for her district team and is open to trials abroad.',[78,80,88,66,82,85],1],
+ ['Mateo Silva',15,'Brazil','Football','Defender',181,'Quick centre-back who reads the game early and brings the ball out cleanly.',[80,72,78,84,76,80],0],
+ ['Hiro Tanaka',20,'Japan','Football','Goalkeeper',189,'Shot-stopper with excellent reflexes and distribution. Two seasons in the university league.',[68,74,70,82,84,76],1],
+ ['Omar Haddad',18,'Morocco','Football','Forward',174,'Pacey winger who beats defenders one on one. Looking for a first professional contract.',[94,86,76,64,72,70],1],
+ ['Amara Okafor',18,'Nigeria','Basketball','Other',183,'Point guard with a quick first step and a reliable three-point shot.',[88,84,80,66,86,82],0],
+ ['Arjun Rao',19,'India','Cricket','Other',176,'All-rounder: left-arm spin and a fast-scoring middle order batter.',[72,88,84,70,80,78],1]
+].map((a,i)=>({id:'s'+i,name:a[0],age:a[1],country:a[2],sport:a[3],pos:a[4],h:a[5],bio:a[6],s:a[7],open:a[8],vid:'',sample:1,t:now-i*864e5}));
+let users=store.get('tf_players',[]),sh=store.get('tf_short',[]),inbox=store.get('tf_inbox',[]);
+const all=()=>[...users,...SEED];
+const rate=p=>Math.round(p.s.reduce((a,b)=>a+b,0)/p.s.length);
+const ini=n=>n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const COL=['#17553D','#B5382A','#2F5D8A','#7A4E9C','#9A6A12','#1F7A7A'];
+const col=n=>COL[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
+const toast=m=>{const t=$('#to');t.textContent=m;t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),2600)};
+const opts=(el,arr,first)=>{el.innerHTML=(first?`<option value="">${first}</option>`:'')+arr.map(x=>`<option>${esc(x)}</option>`).join('')};
+opts($('#fs'),SPORTS,'All sports');opts($('#fp'),POS,'All positions');opts($('#fc'),C.map(c=>c[0]),'All countries');
+opts($('#jc'),C.map(c=>c[0]));opts($('#js'),SPORTS);opts($('#jp'),POS);
+$('#sl').innerHTML=STATS.map((s,i)=>`<div><label for="k${i}">${s} <span id="kv${i}">60</span></label><input id="k${i}" type="range" min="30" max="99" value="60" oninput="document.getElementById('kv${i}').textContent=this.value"></div>`).join('');
+
+// Pitch (hero)
+const SPOTS=[['Goalkeeper',110,272],['Defender',40,215],['Defender',85,225],['Defender',135,225],['Defender',180,215],['Midfielder',55,155],['Midfielder',110,135],['Midfielder',165,155],['Forward',55,75],['Forward',110,55],['Forward',165,75]];
+$('#dots').innerHTML=SPOTS.map((s,i)=>`<circle class="dot" data-p="${s[0]}" cx="${s[1]}" cy="${s[2]}" r="11" style="--i:${i}" tabindex="0" role="button" aria-label="${s[0]}"><title>${s[0]}</title></circle>`).join('');
+const pickPos=e=>{const d=e.target.closest('.dot');if(!d)return;if(e.type=='keydown'&&e.key!='Enter'&&e.key!=' ')return;$('#fs').value='Football';$('#fp').value=d.dataset.p;render();document.getElementById('browse').scrollIntoView()};
+$('#dots').addEventListener('click',pickPos);$('#dots').addEventListener('keydown',pickPos);
+
+// List
+function filtered(){
+ const q=$('#q').value.trim().toLowerCase(),sp=$('#fs').value,po=$('#fp').value,co=$('#fc').value,ag=+$('#fa').value,vo=$('#fv').checked,so=$('#so').value;
+ const a=all().filter(p=>(!q||(p.name+p.country+p.sport+p.pos+p.bio).toLowerCase().includes(q))&&(!sp||p.sport==sp)&&(!po||p.pos==po)&&(!co||p.country==co)&&p.age<=ag&&(!vo||p.vid));
+ return a.sort(so=='rating'?(x,y)=>rate(y)-rate(x):so=='young'?(x,y)=>x.age-y.age:(x,y)=>y.t-x.t)}
+function card(p){const on=sh.includes(p.id);
+ return `<article class="card" tabindex="0" data-id="${p.id}"><div class="av" style="background:${col(p.name)}">${esc(ini(p.name))}</div><div class="cb"><h3>${esc(p.name)}</h3><p class="m">${flag(p.country)} ${esc(p.country)} · ${p.age} years</p><p class="m">${esc(p.sport)} · ${esc(p.pos)}</p><div class="tags">${p.vid?'<span class="t v">Match video</span>':''}${p.open?'<span class="t o">Open to offers</span>':''}${p.sample?'<span class="t">Sample</span>':''}</div></div><div class="rt" title="Overall rating">${rate(p)}</div><button class="hb ${on?'on':''}" data-h="${p.id}" aria-label="${on?'Remove from':'Add to'} shortlist">${on?'♥':'♡'}</button></article>`}
+function render(){
+ $('#av').textContent=$('#fa').value;
+ const a=filtered();$('#ct').textContent=a.length+(a.length==1?' player found':' players found');
+ $('#grid').innerHTML=a.length?a.map(card).join(''):'<div class="empty">No players match these filters. Try a different position or clear the filters.</div>';
+ const A=all();$('#nP').textContent=A.length;$('#nC').textContent=new Set(A.map(p=>p.country)).size;$('#nV').textContent=A.filter(p=>p.vid).length;
+ $('#cS').textContent=sh.length;$('#cM').textContent=inbox.length;
+ document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',$('#fp').value==d.dataset.p&&$('#fs').value=='Football'))}
+['q','fs','fp','fc','fa','fv','so'].forEach(id=>$('#'+id).addEventListener('input',render));
+$('#rs').onclick=()=>{['q','fs','fp','fc','so'].forEach(id=>$('#'+id).value=id=='so'?'new':'');$('#fa').value=40;$('#fv').checked=false;render()};
+function toggleSh(id){const i=sh.indexOf(id);i<0?sh.push(id):sh.splice(i,1);store.set('tf_short',sh);toast(i<0?'Added to shortlist':'Removed from shortlist');render()}
+$('#grid').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h)return toggleSh(h.dataset.h);const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.classList.contains('card'))openP(e.target.dataset.id)});
+
+// Profile
+function radar(s){const cx=110,cy=110,R=78,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return(cx+R*v/100*Math.cos(a)).toFixed(1)+','+(cy+R*v/100*Math.sin(a)).toFixed(1)};
+ let g=[25,50,75,100].map(l=>`<polygon points="${STATS.map((_,i)=>pt(i,l)).join(' ')}" fill="none" stroke="#D2DDD4"/>`).join('');
+ g+=STATS.map((t,i)=>{const[x,y]=pt(i,122).split(',');return `<text x="${x}" y="${y}" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#587064">${t}</text>`}).join('');
+ return `<svg class="radar" viewBox="0 0 220 220" role="img" aria-label="Skill chart">${g}<polygon points="${s.map((v,i)=>pt(i,v)).join(' ')}" fill="rgba(228,71,43,.3)" stroke="#E4472B" stroke-width="2"/></svg>`}
+function video(v){if(!v)return '<div class="vid">No match video yet.<br>Videos help scouts judge a player quickly.</div>';
+ const y=v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+ if(y)return `<iframe class="vid" src="https://www.youtube.com/embed/${y[1]}" title="Match video" allowfullscreen loading="lazy"></iframe>`;
+ if(v.startsWith('blob:'))return `<video class="vid" src="${v}" controls></video>`;
+ return `<div class="vid">This video link can’t be shown here.<br><a href="${esc(v)}" target="_blank" rel="noopener" style="color:#fff">Open it in a new tab</a></div>`}
+function openP(id){const p=all().find(x=>x.id==id);if(!p)return;const on=sh.includes(id);
+ $('#dt').textContent=p.name;
+ $('#db').innerHTML=`<div class="pgrid"><div>${radar(p.s)}<dl class="kv"><dt>Overall</dt><dd><b>${rate(p)}</b> / 99</dd><dt>Country</dt><dd>${flag(p.country)} ${esc(p.country)}</dd><dt>Age</dt><dd>${p.age} years</dd><dt>Sport</dt><dd>${esc(p.sport)} · ${esc(p.pos)}</dd><dt>Height</dt><dd>${p.h} cm</dd></dl></div>
+ <div>${video(p.vid)}<p>${esc(p.bio)||'No description yet.'}</p><div class="acts"><button class="btn" id="bm">Message ${esc(p.name.split(' ')[0])}</button><button class="btn ghost dark" id="bs" style="color:var(--pitch);border-color:var(--pitch)">${on?'Remove from shortlist':'Add to shortlist'}</button></div></div></div>
+ <form id="mf" hidden style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px"><div class="fgrid"><div><label for="mn">Your name</label><input id="mn" required></div><div><label for="mo">Club or academy</label><input id="mo" required></div><div><label for="me">Your email</label><input id="me" type="email" required></div><div class="full"><label for="mm">Message</label><textarea id="mm" rows="3" required placeholder="Introduce your club and what you are looking for…"></textarea></div></div><div class="acts"><button class="btn" type="submit">Send message</button></div></form>`;
+ $('#bs').onclick=()=>{toggleSh(id);openP(id)};
+ $('#bm').onclick=()=>{$('#mf').hidden=false;$('#mn').focus()};
+ $('#mf').onsubmit=e=>{e.preventDefault();inbox.unshift({pid:id,pn:p.name,from:$('#mn').value,org:$('#mo').value,email:$('#me').value,msg:$('#mm').value,t:Date.now()});store.set('tf_inbox',inbox);$('#dp').close();toast('Message sent to '+p.name);render()};
+ $('#dp').showModal()}
+
+// Panel
+let tab='S';
+function panel(){$('#tS').classList.toggle('on',tab=='S');$('#tM').classList.toggle('on',tab=='M');
+ if(tab=='S'){const a=sh.map(id=>all().find(p=>p.id==id)).filter(Boolean);
+  $('#pl').innerHTML=a.length?a.map(p=>`<div class="li"><div><b>${esc(p.name)}</b><p class="m">${flag(p.country)} ${esc(p.country)} · ${esc(p.sport)} · ${esc(p.pos)} · rating ${rate(p)}</p></div><div class="acts" style="margin:0"><button class="btn dark" data-v="${p.id}" style="padding:6px 12px">View</button><button class="x" data-r="${p.id}" aria-label="Remove">×</button></div></div>`).join(''):'<div class="empty">Your shortlist is empty. Tap the heart on a player to save them here.</div>'}
+ else $('#pl').innerHTML=inbox.length?inbox.map(m=>`<div class="li"><div><b>To ${esc(m.pn)}</b><p class="m">From ${esc(m.from)}, ${esc(m.org)} · ${new Date(m.t).toLocaleDateString()}</p><p>${esc(m.msg)}</p></div></div>`).join(''):'<div class="empty">No messages yet. Open a profile and choose Message to contact a player.</div>'}
+$('#oS').onclick=()=>{tab='S';panel();$('#dq').showModal()};$('#oM').onclick=()=>{tab='M';panel();$('#dq').showModal()};
+$('#tS').onclick=()=>{tab='S';panel()};$('#tM').onclick=()=>{tab='M';panel()};
+$('#pl').addEventListener('click',e=>{const r=e.target.closest('[data-r]'),v=e.target.closest('[data-v]');if(r){toggleSh(r.dataset.r);panel()}if(v){$('#dq').close();openP(v.dataset.v)}});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d)d.close()}));
+
+// Join
+$('#jf').onsubmit=e=>{e.preventDefault();
+ const f=$('#jf2').files[0];
+ const p={id:'u'+Date.now(),name:$('#jn').value.trim(),age:+$('#ja').value,country:$('#jc').value,sport:$('#js').value,pos:$('#jp').value,h:+$('#jh').value,bio:$('#jb').value.trim(),s:STATS.map((_,i)=>+$('#k'+i).value),open:1,vid:f?URL.createObjectURL(f):$('#jl').value.trim(),email:$('#je').value,t:Date.now()};
+ users.unshift(p);store.set('tf_players',users.map(u=>({...u,vid:(u.vid||'').startsWith('blob:')?'':u.vid})));
+ $('#jf').reset();STATS.forEach((_,i)=>$('#kv'+i).textContent=60);
+ $('#rs').click();toast('Profile published. Scouts can now find you.');document.getElementById('browse').scrollIntoView()};
+render();
+</script>
+</body>
+</html>
